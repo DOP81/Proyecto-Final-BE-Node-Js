@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "description": "API REST de catálogo de productos con Express, JWT y Firebase Firestore",
   "main": "index.js",
-  "type": "module",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js"
   },
-  "keywords": [],
   "author": "Diego Paludi",
   "license": "ISC",
+  "type": "module",
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

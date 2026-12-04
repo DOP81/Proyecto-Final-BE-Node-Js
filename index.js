@@ -4,21 +4,21 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+import instrumentosRouter from './src/routes/instrumentos.router.js';
+
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Habilita CORS para peticiones desde frontends u otros orígenes
 app.use(cors());
-
-// Parsea cuerpos entrantes en formato JSON
 app.use(express.json());
 
-// Ruta de chequeo rápido para ver que el servidor funciona
 app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'API de catálogo de productos activa' });
 });
 
-// Middleware para rutas inexistentes (404)
+app.use("/api/instrumentos", instrumentosRouter);
+
 app.use((req, res) => {
   res.status(404).json({
     error: 'Recurso no encontrado',
@@ -26,7 +26,6 @@ app.use((req, res) => {
   });
 });
 
-// Middleware centralizado de manejo de errores
 app.use((err, req, res, next) => {
   console.error(err);
   const statusCode = err.statusCode || 500;
