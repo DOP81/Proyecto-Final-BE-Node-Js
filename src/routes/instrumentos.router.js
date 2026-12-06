@@ -5,4 +5,5 @@ const router = Router();
 
 router.get('/', getInstrumentosController);
 
+
 export default router;
