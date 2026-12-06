@@ -3,7 +3,7 @@ import {
   getInstrumentoById,
   createInstrumento,
   deleteInstrumento,
-} from "../model/instrumentos.model.js";
+} from "../models/instrumentos.model.js";
 
 export const listInstrumentos = async () => {
   return await getAllInstrumentos();
